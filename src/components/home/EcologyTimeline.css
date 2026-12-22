@@ -360,10 +360,14 @@
 /* Mobile only: swap layouts + compact spacing */
 @media (max-width: 768px) {
   .ecology-timeline-section {
-    padding: var(--space-3xl) 0;
+    padding: 2.25rem 0;
   }
   .timeline-section-header {
-    margin-bottom: var(--space-2xl);
+    margin-bottom: 1.5rem;
+  }
+  .timeline-tag {
+    margin-bottom: 0.15rem;
+    line-height: 1.2;
   }
   .eco-timeline-title {
     font-size: var(--text-3xl) !important;

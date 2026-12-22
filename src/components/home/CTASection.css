@@ -89,6 +89,17 @@
 
 @media (max-width: 768px) {
   .cta-section {
-    height: 450px;
+    height: auto;
+    min-height: 0;
+    padding: 3rem 0 2rem;
+  }
+  .cta-title {
+    font-size: var(--text-4xl);
+  }
+  .cta-subtitle {
+    font-size: var(--text-base);
+  }
+  .cta-btn-wrapper {
+    margin-top: var(--space-sm);
   }
 }

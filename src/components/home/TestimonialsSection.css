@@ -148,10 +148,32 @@
 }
 
 @media (max-width: 768px) {
+  .testimonials-tag {
+    margin-bottom: 0.15rem;
+    line-height: 1.2;
+  }
+  .quote-icon-decor {
+    font-size: 54px;
+    margin-top: -6px;
+    margin-bottom: -10px;
+  }
   .testimonial-quote {
     font-size: var(--text-lg);
   }
   .testimonials-carousel-wrapper {
-    min-height: 260px;
+    min-height: 0;
+  }
+  .testimonial-active-card {
+    gap: 0.65rem;
+  }
+  .testimonials-dots {
+    margin-top: 0.75rem;
+  }
+  .testimonials-split-container {
+    gap: 1.5rem;
+  }
+  .testimonial-img-wrapper {
+    width: 88%;
+    aspect-ratio: 4 / 3;
   }
 }

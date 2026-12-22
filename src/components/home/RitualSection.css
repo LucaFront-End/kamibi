@@ -157,6 +157,19 @@
 
 /* Mobile */
 @media (max-width: 768px) {
+  .ritual-section {
+    padding: 2.25rem 0;
+  }
+  .ritual-header {
+    margin-bottom: 1.35rem;
+  }
+  .ritual-tag {
+    margin-bottom: 0.15rem;
+    line-height: 1.2;
+  }
+  .ritual-header .divider-line-center {
+    margin: 0.65rem auto 0;
+  }
   .ritual-grid {
     flex-direction: column;
   }

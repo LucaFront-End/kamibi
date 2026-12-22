@@ -284,13 +284,19 @@
 }
 
 /* Responsive adjustments */
-@media (max-width: 480px) {
-  .coupon-popup-card {
-    padding: 28px 20px;
-  }
+@media (max-width: 768px) {
   .coupon-floating-trigger {
     bottom: 16px;
     left: 16px;
     padding: 6px 12px;
+  }
+  body.has-sticky-buy-bar .coupon-floating-trigger {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 480px) {
+  .coupon-popup-card {
+    padding: 28px 20px;
   }
 }

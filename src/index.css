@@ -383,8 +383,9 @@ input, textarea, select {
     --ribbon-height: 38px;
     --nav-bar-height: 65px;
     --nav-height: calc(var(--nav-bar-height) + var(--ribbon-height));
-    --space-5xl: 5rem;
-    --space-6xl: 7rem;
+    --space-4xl: 2.5rem;
+    --space-5xl: 2.5rem;
+    --space-6xl: 2.5rem;
   }
 }
 

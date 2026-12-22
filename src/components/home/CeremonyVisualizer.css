@@ -267,6 +267,22 @@
 }
 
 @media (max-width: 768px) {
+  .ceremony-visualizer-section {
+    padding: 2.25rem 0;
+  }
+  .visualizer-header {
+    margin-bottom: 1.5rem;
+  }
+  .visualizer-tag {
+    margin-bottom: 0.15rem;
+    line-height: 1.2;
+  }
+  .visualizer-tabs-container {
+    margin-top: 0.9rem;
+  }
+  .visualizer-content-grid {
+    gap: 1.5rem;
+  }
   .visualizer-title {
     font-size: var(--text-3xl) !important;
   }

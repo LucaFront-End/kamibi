@@ -112,6 +112,12 @@ export const ProductPage = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Sync body class so floating widgets lift above the sticky buy bar on mobile
+  useEffect(() => {
+    document.body.classList.toggle('has-sticky-buy-bar', showStickyBar);
+    return () => document.body.classList.remove('has-sticky-buy-bar');
+  }, [showStickyBar]);
+
   // Reset state when product loads or URL ?variant= query changes
   useEffect(() => {
     if (product) {
@@ -265,15 +271,6 @@ export const ProductPage = () => {
               <span className="text-label product-purchase-category">
                 {t(`store.filters.${product.category}`)}
               </span>
-
-              {/* Amazon Trust Badge */}
-              <div className="amazon-trust-badge">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                  <polyline points="22 4 12 14.01 9 11.01"/>
-                </svg>
-                <span>{locale === 'es' ? 'Tienda Amazon Verificada' : 'Verified Amazon Storefront'}</span>
-              </div>
               
               <h1 className="heading-display product-purchase-title">{product.name}</h1>
               
@@ -419,32 +416,45 @@ export const ProductPage = () => {
               </div>
 
               {/* Arbor Day Foundation — 1 Tree Planted + Official Greeting Card Perk */}
-              <div className="arbor-inline-perk">
+              <div
+                className="arbor-inline-perk"
+                role="button"
+                tabIndex={0}
+                onClick={() => {
+                  const el = document.getElementById('arbor-day-tribute');
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const el = document.getElementById('arbor-day-tribute');
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                }}
+              >
                 <div className="arbor-inline-seal">
-                  <ArborTreeSeal size={22} />
+                  <ArborTreeSeal size={20} />
                 </div>
                 <div className="arbor-inline-text">
                   <strong className="arbor-inline-title">
                     {locale === 'es'
-                      ? 'Plantamos 1 árbol en su honor · Arbor Day Foundation'
+                      ? '1 árbol plantado en su honor · Arbor Day Foundation'
                       : '1 tree planted in their honor · Arbor Day Foundation'}
                   </strong>
-                  <span className="arbor-inline-desc">
+                  <span className="arbor-inline-desc arbor-inline-desc--desktop">
                     {locale === 'es'
                       ? 'Con cada urna biodegradable recibes una Greeting Card oficial en honor a tu familiar.'
                       : 'With every biodegradable urn, you receive an official Give-A-Tree® Greeting Card in their honor.'}
                   </span>
+                  <span className="arbor-inline-desc arbor-inline-desc--mobile">
+                    {locale === 'es'
+                      ? 'Incluye Greeting Card conmemorativa oficial.'
+                      : 'Includes official Give-A-Tree® greeting card.'}
+                  </span>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const el = document.getElementById('arbor-day-tribute');
-                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }}
-                  className="arbor-inline-btn"
-                >
-                  {locale === 'es' ? 'Ver tarjeta' : 'View card'} ↓
-                </button>
+                <span className="arbor-inline-btn">
+                  {locale === 'es' ? 'Ver' : 'Card'} ↓
+                </span>
               </div>
 
               {/* Bullet Features */}
@@ -533,22 +543,38 @@ export const ProductPage = () => {
         {/* Mobile Sticky Add to Cart bottom bar */}
         <div className={`sticky-action-bar ${showStickyBar ? 'visible' : ''}`}>
           <div className="sticky-bar-container">
+            {product.images?.[0] && (
+              <img
+                src={product.images[galleryActiveIdx] || product.images[0]}
+                alt={product.name}
+                className="sticky-bar-thumb"
+              />
+            )}
             <div className="sticky-bar-info">
               <span className="sticky-product-name">{product.name}</span>
               <div className="sticky-price-wrapper">
                 <span className="sticky-product-price">${product.price.toFixed(2)}</span>
                 {product.originalPrice && product.originalPrice > product.price && (
-                  <span className="sticky-product-original-price">${product.originalPrice.toFixed(2)}</span>
+                  <span className="sticky-product-original-price">
+                    ${product.originalPrice.toFixed(2)}
+                  </span>
+                )}
+                {selectedVariant && (
+                  <span className="sticky-product-variant">· {selectedVariant}</span>
                 )}
               </div>
             </div>
             
             <button
               onClick={handleAddToCart}
-              className="sticky-purchase-btn"
+              className={`sticky-purchase-btn ${addedSuccess ? 'success' : ''}`}
               disabled={isAdding || cartLoading}
             >
-              {isAdding ? "..." : t('product.addToCart')}
+              {isAdding
+                ? '...'
+                : addedSuccess
+                ? `✓ ${t('product.added')}`
+                : t('product.addToCart')}
             </button>
           </div>
         </div>

@@ -125,6 +125,16 @@
   }
 }
 
+@media (max-width: 768px) {
+  .philosophy-tag {
+    margin-bottom: 0.15rem;
+    line-height: 1.2;
+  }
+  .philosophy-container {
+    gap: 1.75rem;
+  }
+}
+
 @media (max-width: 480px) {
   .philosophy-values {
     grid-template-columns: 1fr;

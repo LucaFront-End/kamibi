@@ -25,6 +25,7 @@
   right: 28px;
   z-index: 1000;
   font-family: var(--chat-font-body);
+  transition: bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Floating Chat Bubble Button */
@@ -94,6 +95,12 @@
   flex-direction: column;
   overflow: hidden;
   transition: border-color 0.3s;
+}
+
+@media (max-width: 768px) {
+  body.has-sticky-buy-bar .wix-chat-container {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @media (max-width: 480px) {

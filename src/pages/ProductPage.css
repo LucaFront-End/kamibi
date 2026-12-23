@@ -4,6 +4,10 @@
   padding-bottom: var(--space-4xl);
 }
 
+.product-not-found {
+  padding-top: calc(var(--nav-height) + var(--space-3xl));
+}
+
 .product-showcase-section {
   margin-bottom: var(--space-4xl);
 }
@@ -762,6 +766,8 @@
   display: flex;
   align-items: baseline;
   gap: 6px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .sticky-product-price {
@@ -787,6 +793,8 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sticky-purchase-btn {
@@ -868,10 +876,10 @@
     font-size: 10px;
     letter-spacing: 0.06em;
   }
-  /* 2–5 options fit symmetrically across 100% of 1 row with ZERO cutoff */
+  /* 2–5 options stay compact (1/5 width each) in 1 single row with ZERO cutoff */
   .variant-swatches.variant-swatches--fit {
     display: grid;
-    grid-template-columns: repeat(var(--swatch-cols, 5), minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 5px;
     overflow: visible;
     padding: 2px 0;
@@ -1079,5 +1087,35 @@
   .product-complements-container,
   .product-similar-container {
     margin-bottom: 2rem;
+  }
+  /* Mobile optimization for bottom floating sticky Add to Cart bar (Point 8) */
+  .sticky-action-bar {
+    padding: 0.5rem var(--container-padding) calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  .sticky-bar-container {
+    gap: 0.5rem;
+  }
+  .sticky-bar-thumb {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 6px;
+  }
+  .sticky-product-name {
+    font-size: 0.84rem;
+  }
+  .sticky-product-price {
+    font-size: 0.8rem;
+  }
+  .sticky-product-original-price {
+    display: none;
+  }
+  .sticky-product-variant {
+    font-size: 9.5px;
+  }
+  .sticky-purchase-btn {
+    padding: 0.58rem 0.85rem;
+    font-size: 10px;
+    letter-spacing: 0.05em;
   }
 }

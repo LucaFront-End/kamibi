@@ -275,10 +275,13 @@ a.footer-contact-item:hover {
 
 @media (max-width: 768px) {
   .footer {
-    padding: 2rem 0 var(--space-xl) 0;
+    padding: 1.15rem 0 var(--space-xl) 0;
+  }
+  .footer-logo {
+    margin-bottom: 0.6rem;
   }
   .footer-logo-img {
-    height: 72px;
+    height: 68px;
   }
   .footer-top {
     grid-template-columns: 1fr;

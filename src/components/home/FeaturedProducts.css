@@ -281,9 +281,15 @@
   }
   .featured-product-card {
     scroll-snap-align: start;
-    width: 85vw;
-    max-width: 340px;
+    width: 78vw;
+    max-width: 295px;
     flex-shrink: 0;
+  }
+  .card-image-wrapper {
+    aspect-ratio: 1 / 0.9;
+  }
+  .card-info {
+    padding: 1rem 1.1rem;
   }
   .carousel-dots {
     padding-top: 0.5rem;

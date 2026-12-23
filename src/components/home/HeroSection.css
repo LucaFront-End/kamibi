@@ -279,10 +279,9 @@
 @media (max-width: 768px) {
   .hero-section {
     height: auto;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding-top: calc(var(--nav-height) + 16px);
-    padding-bottom: 24px;
+    min-height: 84svh;
+    padding-top: calc(var(--nav-height) + 12px);
+    padding-bottom: 20px;
     box-sizing: border-box;
   }
   .hero-container {
@@ -307,7 +306,8 @@
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-    padding: var(--space-xl) var(--space-md);
+    padding: 1.65rem 1.25rem;
+    border-radius: 18px;
     align-items: center;
     text-align: center;
     transform: none !important;
@@ -339,16 +339,19 @@
   }
   .ambient-buttons-group {
     max-width: 100%;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    padding: 3px;
     justify-content: center;
     box-sizing: border-box;
   }
+  .ambient-btn {
+    padding: 0.4rem 0.72rem;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    gap: 5px;
+  }
   .hero-scroll-indicator {
-    position: relative !important;
-    bottom: auto !important;
-    left: auto !important;
-    transform: none !important;
-    margin-top: var(--space-xs);
+    display: none !important;
   }
 }
 

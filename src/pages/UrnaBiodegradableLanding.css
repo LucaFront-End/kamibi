@@ -2207,6 +2207,19 @@
     padding: 0 1.25rem;
   }
 
+  .kmb-apple-hero {
+    padding: calc(var(--nav-height, 88px) + 1.75rem) 0 2.75rem;
+  }
+
+  .kmb-apple-h1 {
+    font-size: clamp(2.2rem, 8.5vw, 2.9rem);
+  }
+
+  .kmb-giant-urn-img {
+    width: clamp(160px, 44vw, 220px);
+    height: auto;
+  }
+
   .kmb-dual-urns-composition {
     min-height: 290px;
   }

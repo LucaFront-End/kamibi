@@ -424,17 +424,33 @@
 
 @media (max-width: 600px) {
   .arbor-tribute--section {
-    padding: 1.35rem;
+    padding: 1.2rem;
+    gap: 1.25rem;
     border-radius: 16px;
   }
 
+  .arbor-eyebrow-pill {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.65rem;
+  }
+
+  .arbor-heading {
+    font-size: 1.55rem;
+  }
+
+  .arbor-lead {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
   .arbor-paper-stage {
-    padding: 1rem;
-    min-height: 335px;
+    padding: 0.85rem;
+    min-height: 295px;
   }
 
   .arbor-card-sheet {
-    width: min(100%, 245px);
+    width: min(100%, 225px);
   }
 
   .arbor-card-bifold {

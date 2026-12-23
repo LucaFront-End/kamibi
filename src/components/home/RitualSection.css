@@ -172,6 +172,7 @@
   }
   .ritual-grid {
     flex-direction: column;
+    gap: 1rem;
   }
   .ritual-grid:hover .ritual-card {
     flex: 1;
@@ -182,7 +183,24 @@
     filter: none;
   }
   .ritual-card {
-    height: 380px;
+    height: 250px;
+    padding: 1.35rem;
+  }
+  .ritual-icon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 0.2rem;
+  }
+  .ritual-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .ritual-card .ritual-card-name.heading-section {
+    font-size: 1.45rem;
+  }
+  .ritual-card-desc {
+    font-size: 0.86rem;
+    line-height: 1.45;
   }
   .ritual-card-content {
     transform: translateY(0);

@@ -84,9 +84,20 @@
 
 /* Mobile responsive tables */
 @media (max-width: 768px) {
-  .comparison-table th,
+  .why-header {
+    margin-bottom: 1.25rem;
+  }
+  .comparison-table {
+    font-size: 11.5px;
+  }
+  .comparison-table th {
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+    padding: 0.65rem 0.5rem;
+  }
   .comparison-table td {
-    padding: var(--space-md);
+    padding: 0.65rem 0.5rem;
+    line-height: 1.35;
   }
   .row-feature-label {
     width: 30%;

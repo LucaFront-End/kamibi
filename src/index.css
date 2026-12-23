@@ -374,14 +374,17 @@ input, textarea, select {
 
 @media (max-width: 768px) {
   :root {
-    --text-7xl: 2.75rem;
-    --text-6xl: 2.25rem;
-    --text-5xl: 2rem;
-    --text-4xl: 1.75rem;
-    --text-3xl: 1.5rem;
-    --container-padding: 1.25rem;
-    --ribbon-height: 38px;
-    --nav-bar-height: 65px;
+    --text-7xl: 2.5rem;
+    --text-6xl: 2.15rem;
+    --text-5xl: 1.9rem;
+    --text-4xl: 1.65rem;
+    --text-3xl: 1.45rem;
+    --text-2xl: 1.25rem;
+    --text-xl: 1.125rem;
+    --text-lg: 1.025rem;
+    --container-padding: 1.125rem;
+    --ribbon-height: 32px;
+    --nav-bar-height: 56px;
     --nav-height: calc(var(--nav-bar-height) + var(--ribbon-height));
     --space-4xl: 2.5rem;
     --space-5xl: 2.5rem;
@@ -391,9 +394,9 @@ input, textarea, select {
 
 @media (max-width: 480px) {
   :root {
-    --text-7xl: 2.25rem;
-    --text-6xl: 1.875rem;
-    --text-5xl: 1.625rem;
+    --text-7xl: 2.2rem;
+    --text-6xl: 1.9rem;
+    --text-5xl: 1.7rem;
     --container-padding: 1rem;
   }
 }

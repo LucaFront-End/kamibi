@@ -22,6 +22,14 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* Light-page navbar stays legible with a subtle frosted cream surface from scrollY = 0 */
+.navbar:not(.transparent-dark-bg) {
+  background-color: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(232, 222, 209, 0.55);
+}
+
 .navbar-container {
   max-width: var(--max-width);
   height: 100%;
@@ -296,11 +304,23 @@
     display: flex;
   }
   .navbar-container {
-    grid-template-columns: auto 1fr auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
   .navbar-logo-wrapper {
     justify-content: flex-start;
-    padding-left: var(--space-md);
+    padding-left: 0;
+  }
+  .navbar-logo-img {
+    height: 40px;
+  }
+  .navbar-actions {
+    gap: 0.35rem;
+  }
+  .cart-toggle {
+    width: 36px;
+    height: 36px;
   }
 }
 

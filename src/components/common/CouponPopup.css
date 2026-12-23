@@ -13,7 +13,7 @@
   border-radius: var(--radius-full, 100px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
   cursor: pointer;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, opacity 0.25s ease, bottom 0.3s ease;
 }
 
 .coupon-floating-trigger:hover {
@@ -286,12 +286,17 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .coupon-floating-trigger {
-    bottom: 16px;
-    left: 16px;
-    padding: 6px 12px;
+    bottom: 14px;
+    left: 12px;
+    padding: 6px 11px;
+  }
+  .floating-gift-text {
+    font-size: 11px;
   }
   body.has-sticky-buy-bar .coupon-floating-trigger {
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
   }
 }
 

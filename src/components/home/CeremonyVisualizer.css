@@ -280,8 +280,32 @@
   .visualizer-tabs-container {
     margin-top: 0.9rem;
   }
+  .visualizer-tab-btn {
+    padding: 0.55rem 0.75rem;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+  }
   .visualizer-content-grid {
     gap: 1.5rem;
+  }
+  .visualizer-img-frame-accent {
+    display: none;
+  }
+  .visualizer-info-title {
+    font-size: 1.45rem;
+    margin-bottom: 0.5rem;
+  }
+  .visualizer-info-desc {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+  .visualizer-steps {
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+  .visualizer-specs-row {
+    gap: 0.4rem;
+    margin-bottom: 1.1rem;
   }
   .visualizer-title {
     font-size: var(--text-3xl) !important;

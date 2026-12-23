@@ -133,10 +133,24 @@
   .philosophy-container {
     gap: 1.75rem;
   }
-}
-
-@media (max-width: 480px) {
+  .philosophy-text-wrapper {
+    margin-bottom: 1.15rem;
+  }
   .philosophy-values {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem;
+  }
+  .value-pill {
+    padding: 0.65rem 0.7rem;
+    font-size: 12px;
+  }
+  .visual-wrapper {
+    width: 100%;
+  }
+  .philosophy-img {
+    aspect-ratio: 16 / 10;
+  }
+  .philosophy-shape-decor {
+    display: none;
   }
 }

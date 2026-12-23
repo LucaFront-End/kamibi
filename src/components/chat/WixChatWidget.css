@@ -98,8 +98,20 @@
 }
 
 @media (max-width: 768px) {
+  .wix-chat-container {
+    bottom: 14px;
+    right: 12px;
+  }
+  .wix-chat-bubble {
+    width: 44px;
+    height: 44px;
+  }
+  .wix-chat-bubble .chat-icon {
+    width: 20px;
+    height: 20px;
+  }
   body.has-sticky-buy-bar .wix-chat-container {
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   }
 }
 

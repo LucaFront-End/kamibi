@@ -59,11 +59,11 @@ export const ArborRibbon = () => {
           <span className="arbor-ribbon-copy arbor-ribbon-copy--mobile">
             {isEs ? (
               <>
-                1 Urna = 1 Árbol plantado con <strong>Arbor Day Foundation</strong>
+                1 Urna = 1 Árbol · <strong>Arbor Day Foundation</strong>
               </>
             ) : (
               <>
-                1 Urn = 1 Tree planted with <strong>Arbor Day Foundation</strong>
+                1 Urn = 1 Tree · <strong>Arbor Day Foundation</strong>
               </>
             )}
           </span>
@@ -71,8 +71,8 @@ export const ArborRibbon = () => {
           <span className="arbor-ribbon-cta arbor-ribbon-cta--desktop">
             {isEs ? 'Ver tarjeta' : 'See card'} <span aria-hidden="true">→</span>
           </span>
-          <span className="arbor-ribbon-cta arbor-ribbon-cta--mobile">
-            {isEs ? 'Ver' : 'See'} <span aria-hidden="true">→</span>
+          <span className="arbor-ribbon-chevron--mobile" aria-hidden="true">
+            ›
           </span>
         </button>
       </div>

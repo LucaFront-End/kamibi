@@ -128,7 +128,7 @@ export const UsageGuide = () => {
             className="usage-step-card"
           >
             <div className="step-badge-wrapper">
-              <span className="step-number text-label">{step.num}</span>
+              <span className="usage-step-number text-label">{step.num}</span>
               <div className="step-icon-circle">
                 {step.icon}
               </div>

@@ -9,8 +9,8 @@
   overflow-x: hidden;
 }
 
-/* ── Common Typography & Utilities ──────────────────────────────────────── */
-.text-label {
+/* ── Common Typography & Utilities (Scoped to AboutPage) ────────────────── */
+.about-page .text-label {
   font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: 600;
@@ -21,7 +21,7 @@
   margin-bottom: var(--space-md);
 }
 
-.heading-section {
+.about-page .heading-section {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 400;

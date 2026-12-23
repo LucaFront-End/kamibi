@@ -95,6 +95,7 @@ export const ProductPage = () => {
   const [addedSuccess, setAddedSuccess] = useState(false);
   const [showStickyBar, setShowStickyBar] = useState(false);
   const [addSharingSet, setAddSharingSet] = useState(false);
+  const [isDescExpanded, setIsDescExpanded] = useState(false);
   // Controls which image is shown in the gallery (syncs with variant selection)
   const [galleryActiveIdx, setGalleryActiveIdx] = useState(0);
 
@@ -156,6 +157,7 @@ export const ProductPage = () => {
       }
       setQuantity(1);
       setAddSharingSet(false);
+      setIsDescExpanded(false);
     }
     window.scrollTo(0, 0);
   }, [product, location.search]);
@@ -308,35 +310,45 @@ export const ProductPage = () => {
                         <span className="option-selected-label"> — {selectedVariant}</span>
                       )}
                     </span>
-                    <div className="variant-swatches">
-                      {(product.variantObjects || product.variants.map(v => ({ label: v, image: null }))).map((v) => {
-                        const hasImg = Boolean(v.image);
-                        return (
-                          <button
-                            key={v.label}
-                            onClick={() => {
-                              setSelectedVariant(v.label);
-                              // Jump gallery to this variant's image if available
-                              if (v.image) {
-                                const idx = product.images.indexOf(v.image);
-                                setGalleryActiveIdx(idx !== -1 ? idx : 0);
-                              }
-                            }}
-                            className={`swatch-btn ${selectedVariant === v.label ? 'active' : ''} ${hasImg ? 'has-variant-img' : ''}`}
-                            title={hasImg ? (locale === 'en' ? 'View image' : 'Ver imagen') : v.label}
-                          >
-                            {hasImg ? (
-                              <span className="swatch-img-preview">
-                                <img src={v.image} alt={v.label} className="swatch-thumb" />
-                                <span className="swatch-label">{v.label}</span>
-                              </span>
-                            ) : (
-                              v.label
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
+                    {(() => {
+                      const variantItems =
+                        product.variantObjects ||
+                        product.variants.map((v) => ({ label: v, image: null }));
+                      const fitSingleRow = variantItems.length > 0 && variantItems.length <= 5;
+                      return (
+                        <div
+                          className={`variant-swatches ${fitSingleRow ? 'variant-swatches--fit' : ''}`}
+                          style={fitSingleRow ? { '--swatch-cols': variantItems.length } : undefined}
+                        >
+                          {variantItems.map((v) => {
+                            const hasImg = Boolean(v.image);
+                            return (
+                              <button
+                                key={v.label}
+                                onClick={() => {
+                                  setSelectedVariant(v.label);
+                                  if (v.image) {
+                                    const idx = product.images.indexOf(v.image);
+                                    setGalleryActiveIdx(idx !== -1 ? idx : 0);
+                                  }
+                                }}
+                                className={`swatch-btn ${selectedVariant === v.label ? 'active' : ''} ${hasImg ? 'has-variant-img' : ''}`}
+                                title={hasImg ? (locale === 'en' ? 'View image' : 'Ver imagen') : v.label}
+                              >
+                                {hasImg ? (
+                                  <span className="swatch-img-preview">
+                                    <img src={v.image} alt={v.label} className="swatch-thumb" />
+                                    <span className="swatch-label">{v.label}</span>
+                                  </span>
+                                ) : (
+                                  v.label
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      );
+                    })()}
                   </div>
                 </div>
               )}
@@ -349,30 +361,30 @@ export const ProductPage = () => {
                   role="button"
                   tabIndex={0}
                 >
-                  <div className="sharing-set-toggle">
-                    <div className={`sharing-set-checkbox ${addSharingSet ? 'checked' : ''}`}>
-                      {addSharingSet && (
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                      )}
-                    </div>
-                    <div className="sharing-set-info">
+                  <div className={`sharing-set-checkbox ${addSharingSet ? 'checked' : ''}`}>
+                    {addSharingSet && (
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    )}
+                  </div>
+                  <div className="sharing-set-info">
+                    <div className="sharing-set-top-row">
                       <span className="sharing-set-title">
                         {locale === 'en'
                           ? 'Add Sharing Set — 4 Mini Urns'
                           : 'Agregar Set para Compartir — 4 Mini Urnas'}
                       </span>
-                      <span className="sharing-set-desc text-body">
-                        {locale === 'en'
-                          ? 'Share portions with loved ones across the world'
-                          : 'Comparte porciones con seres queridos en cualquier lugar'}
+                      <span className="sharing-set-price">
+                        +${miniUrnsProduct.price?.toFixed(2)}
                       </span>
                     </div>
+                    <span className="sharing-set-desc text-body">
+                      {locale === 'en'
+                        ? 'Share portions with loved ones across the world'
+                        : 'Comparte porciones con seres queridos en todo el mundo'}
+                    </span>
                   </div>
-                  <span className="sharing-set-price">
-                    +${miniUrnsProduct.price?.toFixed(2)}
-                  </span>
                 </div>
               )}
 
@@ -438,8 +450,8 @@ export const ProductPage = () => {
                 <div className="arbor-inline-text">
                   <strong className="arbor-inline-title">
                     {locale === 'es'
-                      ? '1 árbol plantado en su honor · Arbor Day Foundation'
-                      : '1 tree planted in their honor · Arbor Day Foundation'}
+                      ? '1 Árbol Plantado · Arbor Day Foundation'
+                      : '1 Tree Planted · Arbor Day Foundation'}
                   </strong>
                   <span className="arbor-inline-desc arbor-inline-desc--desktop">
                     {locale === 'es'
@@ -471,15 +483,32 @@ export const ProductPage = () => {
                 </ul>
               )}
 
-              {/* 4. Descripción detallada — ahora debajo de los elementos de compra */}
-              <div
-                className="product-purchase-desc text-body product-description-html"
-                dangerouslySetInnerHTML={{
-                  __html: locale === 'en'
-                    ? product.descriptionHtmlEn || product.descriptionEn
-                    : product.descriptionHtml || product.description
-                }}
-              />
+              {/* 4. Descripción detallada — compacta y desplegable */}
+              <div className="product-desc-wrapper">
+                <div
+                  className={`product-purchase-desc text-body product-description-html ${
+                    isDescExpanded ? 'is-expanded' : 'is-collapsed'
+                  }`}
+                  dangerouslySetInnerHTML={{
+                    __html: locale === 'en'
+                      ? product.descriptionHtmlEn || product.descriptionEn
+                      : product.descriptionHtml || product.description,
+                  }}
+                />
+                <button
+                  type="button"
+                  className="product-desc-toggle-btn"
+                  onClick={() => setIsDescExpanded((prev) => !prev)}
+                >
+                  {isDescExpanded
+                    ? locale === 'es'
+                      ? 'Ver menos ↑'
+                      : 'Show less ↑'
+                    : locale === 'es'
+                    ? 'Leer descripción completa ↓'
+                    : 'Read full description ↓'}
+                </button>
+              </div>
             </div>
           </div>
         </section>

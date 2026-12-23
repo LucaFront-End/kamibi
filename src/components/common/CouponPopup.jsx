@@ -146,7 +146,7 @@ export const CouponPopup = () => {
               {/* Leaf / Brand Badge Header */}
               <div className="coupon-header-badge">
                 <span className="coupon-badge-icon">🌿</span>
-                <span className="coupon-badge-tag text-label">
+                <span className="coupon-badge-tag">
                   {locale === 'es' ? 'Oferta Exclusiva' : 'Exclusive Offer'}
                 </span>
               </div>

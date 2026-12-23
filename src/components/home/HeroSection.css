@@ -279,7 +279,7 @@
 @media (max-width: 768px) {
   .hero-section {
     height: auto;
-    min-height: 84svh;
+    min-height: min(82svh, 640px);
     padding-top: calc(var(--nav-height) + 12px);
     padding-bottom: 20px;
     box-sizing: border-box;
@@ -343,12 +343,14 @@
     padding: 3px;
     justify-content: center;
     box-sizing: border-box;
+    background: rgba(250, 247, 242, 0.94);
   }
   .ambient-btn {
     padding: 0.4rem 0.72rem;
     font-size: 10px;
     letter-spacing: 0.05em;
     gap: 5px;
+    color: #3A3632;
   }
   .hero-scroll-indicator {
     display: none !important;

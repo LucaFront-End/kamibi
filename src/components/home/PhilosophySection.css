@@ -12,6 +12,7 @@
 }
 
 .philosophy-tag {
+  display: block;
   color: var(--color-gold);
   margin-bottom: var(--space-sm);
 }
